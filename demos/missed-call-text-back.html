@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed-Call Text-Back Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Missed-Call Text-Back</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>A missed call during a job is usually a lost job. The caller does not leave a voicemail. They dial the next business, and whoever answers first gets the work. This build texts the caller back within a minute with a message the owner approved, captures what they need, and alerts the owner with the details before the caller moves on.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">See what missed calls cost you</h3>
+    <p>Enter your numbers and get the estimate back, plus the exact text your caller would receive. Nothing is saved, no text is sent, and no email is sent. The example values are already filled in, so you can just press the button.</p>
+    <form id="demo-form">
+      <label>Business type
+        <span class="hint">For example plumbing, dental, salon, law firm, auto repair.</span>
+        <input type="text" id="demo-type" value="plumbing" required>
+      </label>
+      <label>Missed calls per week
+        <span class="hint">Your best count of calls that ring out during jobs or after hours.</span>
+        <input type="number" id="demo-missed" value="6" min="1" step="1" required>
+      </label>
+      <label>Average job value (USD)
+        <span class="hint">What a typical job or appointment is worth to you.</span>
+        <input type="number" id="demo-value" value="450" min="1" step="1" required>
+      </label>
+      <button type="submit" id="demo-submit">Run the estimate</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">The estimate uses only the numbers you enter. It assumes every missed call could have become a job at your average value, so it is an upper bound, not a promise. No industry statistics are used anywhere in it.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>When a call ends unanswered, the build checks its suppression rules first: never text an answered call, a spam-flagged number, a do-not-contact number, the same number twice in a day, or anybody overnight. Calls that pass get the approved template text within a minute. Quiet-hours calls are held and flagged for a morning follow-up instead of getting a 2 AM text. The owner gets one alert with who called, when, and what happened.</p>
+  <p><strong>The human check.</strong> The first message is a fixed template the owner approved in advance. Quotes, prices, and booking promises stay with the owner. The automation opens the conversation and captures what the caller needs. A person closes the job.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, 5 of 12 calls got text-backs, 3 were held for quiet hours, 3 were suppressed by the rules, and 1 answered call was skipped.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want missed calls texted back for your business? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Running...';
+    out.style.display = 'block';
+    out.textContent = 'Running the estimate...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/1v7lvagm7glkqvklqb8ubq2a71o7ifwt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_type: document.getElementById('demo-type').value,
+          missed_calls_per_week: Number(document.getElementById('demo-missed').value),
+          avg_job_value: Number(document.getElementById('demo-value').value)
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Run the estimate';
+  });
+</script>
+</body>
+</html>

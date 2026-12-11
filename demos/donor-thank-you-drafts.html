@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donor Thank-You Drafts Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Donor Thank-You Drafts</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Donor thank-you letters that arrive late or read generic quietly shrink next year's giving. The work is heavy too: a development manager writing about 120 thank-you letters a month by hand can spend roughly 24 hours a month on them and still end up weeks behind. This build drafts a personal thank-you for every new gift, attaches a check list, and holds every draft for a human to approve and send. It never sends anything itself.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Draft a sample thank-you</h3>
+    <p>Enter a sample gift and get the draft back, with the same check list the full build attaches. The organization and signer in the sample are fictional. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button. Try an amount over $500 to see the personal-touch flag.</p>
+    <form id="demo-form">
+      <label>Donor first name
+        <span class="hint">The name the letter greets.</span>
+        <input type="text" id="demo-name" value="Maya" required>
+      </label>
+      <label>Gift amount (USD)
+        <span class="hint">The exact amount the letter thanks them for.</span>
+        <input type="number" id="demo-amount" value="250" min="1" step="0.01" required>
+      </label>
+      <label>Designation
+        <span class="hint">What the gift supports, for example Food Pantry.</span>
+        <input type="text" id="demo-designation" value="Food Pantry" required>
+      </label>
+      <button type="submit" id="demo-submit">Draft the thank-you</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">This is a demo with a fictional organization. The draft wording comes from an AI step and varies run to run, which is exactly why the full build holds every draft for human review with a check list attached. The workload figures above come from interviews during training coursework and are reported, not independently measured.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>New gifts land in a sheet. A valid gift gets a personal draft written from the row: first name, exact amount, gift date, and designation, with a welcome for a first recorded gift and a continued-support acknowledgment for a repeat donor. The draft waits in a review queue with a CHECK BEFORE SENDING list. A gift with a missing fact gets no draft at all and is flagged with the reason in plain language, so a person fixes the data instead of guessing. A large gift still gets a draft but is flagged for a personal touch, such as a handwritten note or a call. A summary step counts what is waiting and emails it to the owner.</p>
+  <p><strong>The human check.</strong> The build never sends a thank-you, not when a draft is created and not when a draft is marked approved. Sending stays a human action, from the human's own email, after they read the draft and the check list.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, 4 drafts were held for review, the large gift was flagged for a personal touch, and 4 bad rows were flagged with no draft.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want donor thank-yous drafted and held for your review? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Drafting...';
+    out.style.display = 'block';
+    out.textContent = 'Drafting the thank-you...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/fy7qcj81nja8f4gsu8rh6c2y83vdkphu', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: document.getElementById('demo-name').value,
+          gift_amount: Number(document.getElementById('demo-amount').value),
+          designation: document.getElementById('demo-designation').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Draft the thank-you';
+  });
+</script>
+</body>
+</html>

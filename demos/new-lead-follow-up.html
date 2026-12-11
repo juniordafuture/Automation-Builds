@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Lead Follow-Up Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, select { width: 100%; max-width: 480px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>New Lead Follow-Up</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>A new lead is warmest in the first minutes after they ask. If the first answer comes tomorrow, they have usually already called somebody else. This build drafts an instant personal reply the moment a lead arrives, runs a polite follow-up sequence if the lead goes quiet, stops the moment the lead responds, and sends the owner a digest of the hot leads that need a human.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">See the reply and the sequence</h3>
+    <p>Enter your business type and what a lead asked for, and get the instant reply draft plus the follow-up sequence back. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button.</p>
+    <form id="demo-form">
+      <label>Business type
+        <span class="hint">For example, home services company or real estate team.</span>
+        <input type="text" id="demo-business" value="home services company" required>
+      </label>
+      <label>What the lead asked for
+        <span class="hint">In their words if you have them.</span>
+        <input type="text" id="demo-ask" value="a quote to remodel our kitchen this month" required>
+      </label>
+      <label>How fast you usually reply
+        <span class="hint">Be honest. This is the gap the build closes.</span>
+        <select id="demo-reply">
+          <option>Within minutes</option>
+          <option>Within an hour</option>
+          <option>Same day</option>
+          <option selected>Next day or later</option>
+        </select>
+      </label>
+      <button type="submit" id="demo-submit">Draft the follow-up</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">Every draft is held for the owner to approve. Nothing with a price, a timeline, or a promise goes out without approval. The sequence stops on reply, opt-out, won, or lost, and caps at four touches.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Two automations run in order. The first watches for new leads and drafts the instant reply, marking duplicates and leads with missing contact info instead of guessing. The second drafts each due follow-up, day 1, day 3, and a polite close-out on day 6, then sends the owner one digest listing only the hot leads that need a human.</p>
+  <p><strong>The human check.</strong> In the portfolio version nothing sends. In a client version, only a plain acknowledgment may send automatically. Anything with a price, a date, or a commitment always waits for the owner.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, 4 drafts were created for 13 leads, every trap lead was left alone, and the digest listed exactly the 3 hot leads.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want leads answered in minutes instead of tomorrow? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Drafting...';
+    out.style.display = 'block';
+    out.textContent = 'Drafting the follow-up...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/a7c2bh5smw3swj7aztta9edc7ai79tmg', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_type: document.getElementById('demo-business').value,
+          lead_ask: document.getElementById('demo-ask').value,
+          usual_reply_time: document.getElementById('demo-reply').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Draft the follow-up';
+  });
+</script>
+</body>
+</html>

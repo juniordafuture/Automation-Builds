@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Follow-Up Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Quote Follow-Up</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Most quotes die of silence, not price. Nobody chases because chasing feels pushy, so sent quotes sit until the customer hires somebody else. This build watches sent quotes, drafts polite follow-ups that get firmer as the quote ages, stops the moment the customer replies, and sends the owner a digest of quotes going cold.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Draft the follow-up for a quiet quote</h3>
+    <p>Enter your business type, a quote amount, and how many days ago the quote was sent. You get the follow-up draft for that age of quote, plus the rest of the sequence. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button. Drafting takes a few seconds.</p>
+    <form id="demo-form">
+      <label>Business type
+        <span class="hint">What kind of work you quote, for example kitchen remodeling.</span>
+        <input type="text" id="demo-business" value="kitchen remodeling" required>
+      </label>
+      <label>Quote amount (USD)
+        <span class="hint">The amount on the quote the customer has not answered.</span>
+        <input type="number" id="demo-amount" value="4200" min="1" step="1" required>
+      </label>
+      <label>Days since the quote was sent
+        <span class="hint">Touch 1 lands on day 3, touch 2 on day 7, touch 3 on day 14, touch 4 on day 21.</span>
+        <input type="number" id="demo-days" value="3" min="0" max="365" step="1" required>
+      </label>
+      <button type="submit" id="demo-submit">Draft the follow-up</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">In the full build every draft is held for the owner to approve and send. Large quotes are flagged for a personal touch, expired quotes are flagged instead of chased, and anything with a price change, discount, or deadline always waits for the owner.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>One automation watches sent quotes and drafts the follow-up that is due: a gentle check-in on day 3, a helpful nudge on day 7, a firmer ask on day 14, and a polite close-the-loop on day 21. After that the quote is marked cold for the owner instead of chased forever. A second automation sends the owner one digest: drafts awaiting review, large quotes flagged for a personal touch, cold quotes needing a decision, and quotes flagged with no draft.</p>
+  <p><strong>The human check.</strong> Drafts are held, never sent by the build. The sequence stops the moment a customer replies, and won or lost quotes are never chased. Only the gentle first nudge may ever send automatically in a client version, and only if the owner turns that on.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, four quotes got the right draft at the right stage, a large quote was flagged for a personal touch, and expired, duplicate, and missing-detail quotes were flagged with no draft.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want your quiet quotes chased politely on schedule? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Drafting...';
+    out.style.display = 'block';
+    out.textContent = 'Drafting your follow-up. This can take a few seconds.';
+    try {
+      var res = await fetch('https://hook.us1.make.com/93f2drue3grw6c6ydoy4tymb1xr60ny7', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_type: document.getElementById('demo-business').value,
+          quote_amount: Number(document.getElementById('demo-amount').value),
+          days_since_sent: Number(document.getElementById('demo-days').value)
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Draft the follow-up';
+  });
+</script>
+</body>
+</html>

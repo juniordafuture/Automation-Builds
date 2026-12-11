@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Requests With Unhappy Alert Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, select { width: 100%; max-width: 480px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  .policy { background: #fff8e6; border: 1px solid #e6cf8a; border-radius: 8px; padding: 12px 16px; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Review Requests With Unhappy Alert</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Happy customers forget to leave reviews. Unhappy customers do not. So a good business can end up with a thinner, grumpier review profile than its work deserves, and the owner finds out about problems from a one-star review instead of from the customer. This build asks every customer how the job went, gives every customer the same path to the public review, and alerts the owner the same day when a score is low, while there is still time to fix it.</p>
+
+  <p class="policy"><strong>The policy note is part of the product.</strong> Every customer gets the same public review link, whatever the score. Steering happy customers to Google while diverting unhappy ones is review gating, and Google prohibits it. This build never does that, never offers anything in exchange for a review, and never asks anyone to change or remove one.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">See exactly what happens at each score</h3>
+    <p>Enter your business type, a job just completed, and a sample customer score. Try a low score and a high score. The thank-you and the review link are identical either way. A low score only adds the owner alert. Nothing is saved and no email is sent.</p>
+    <form id="demo-form">
+      <label>Business type
+        <span class="hint">For example, plumbing company or hair salon.</span>
+        <input type="text" id="demo-business" value="plumbing company" required>
+      </label>
+      <label>Job just completed
+        <span class="hint">For example, drain repair.</span>
+        <input type="text" id="demo-job" value="drain repair" required>
+      </label>
+      <label>Sample customer score
+        <span class="hint">Pick 1 to see the owner alert. Pick 5 to see the quiet path.</span>
+        <select id="demo-score">
+          <option value="1" selected>1 out of 5</option>
+          <option value="2">2 out of 5</option>
+          <option value="3">3 out of 5</option>
+          <option value="4">4 out of 5</option>
+          <option value="5">5 out of 5</option>
+        </select>
+      </label>
+      <label>Customer words
+        <span class="hint">Optional. These are what the owner alert carries.</span>
+        <input type="text" id="demo-words" value="crew left a mess">
+      </label>
+      <button type="submit" id="demo-submit">Show what happens</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">In the full build, asks are drafted and held for the owner to approve, opted-out and sensitive customers are never asked, one reminder maximum, then silence.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Two automations run in order. The first drafts the feedback ask for completed jobs past a short delay, suppressing opted-out, sensitive, duplicate, and stale rows with the reason written in. The second routes responses: every respondent gets the thank-you and the public review link, and low scores additionally alert the owner immediately with the customer's exact words.</p>
+  <p><strong>The human check.</strong> The owner approves the ask wording and spot-checks each batch. Low scores go to a person, never to an automated reply. The build never offers a refund or discount, and never writes, edits, or posts a review.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, all 12 job traps behaved, all 4 responses received the review link including the score of 1, and exactly the 2 responses needing a human alerted the owner.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want to hear about problems from customers instead of from reviews? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Working...';
+    out.style.display = 'block';
+    out.textContent = 'Showing what happens...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/dunb1e853p3q8ak7n934v3g6dh1idm28', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_type: document.getElementById('demo-business').value,
+          job_completed: document.getElementById('demo-job').value,
+          score: Number(document.getElementById('demo-score').value),
+          customer_words: document.getElementById('demo-words').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Show what happens';
+  });
+</script>
+</body>
+</html>

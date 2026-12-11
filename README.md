@@ -11,7 +11,7 @@ Every build here follows the same rules:
 
 ## Try one live
 
-Build 1 has a working demo. Type in an invoice and get the draft reminder back in under a second. Nothing is emailed and nothing is saved.
+Build 1 has a working demo. Type in an invoice and get the draft reminder back in under a second. Nothing is emailed and nothing is saved. Demo pages for the newer builds are on the way.
 
 **[Try the live demo](https://juniordafuture.github.io/cybersecurity-portfolio/automation/)**
 
@@ -36,6 +36,106 @@ This build audits the solved chats against the store's orders. If the same shopp
 Status: built and tested on made-up data. In the test run, 4 of 15 solved chats flagged, and the real cost per real fix came out $1.72 against $1.26 billed.
 
 [Read the build page](builds/support-bot-billing-audit.md)
+
+### Build 3: Donor thank-you drafts
+
+Thank-you letters are the first thing that slips when a small nonprofit gets busy, and a late thank-you costs the next gift.
+
+This build drafts a personal thank-you for every gift and holds each draft for review with a check-before-sending list. Large gifts get flagged for a handwritten note or a call. Bad rows, like a missing amount or a duplicate, get flagged with a plain reason and no draft. There is no send button anywhere. A person approves and sends.
+
+Status: built and tested on made-up data. Four drafts held for review, four bad rows flagged, nothing sent.
+
+[Read the build page](builds/donor-thank-you-drafts.md)
+
+### Build 4: Missed-call text-back
+
+A missed call during a job is usually a customer who calls the next business on the list.
+
+This build texts the caller back within a minute with an approved message, and stays quiet when it should: answered calls, spam, quiet hours, do-not-contact numbers, and same-day repeats all get suppressed with the reason written in. The owner gets one alert listing who was texted and who was held.
+
+Status: built and tested on made-up data. Five text-backs sent in the test, all seven suppression traps held.
+
+[Read the build page](builds/missed-call-text-back.md)
+
+### Build 5: New lead follow-up
+
+Most leads go cold because the first reply takes hours and the follow-ups never happen.
+
+This build drafts an instant acknowledgment that repeats the lead's own ask, then a short follow-up sequence that stops the moment the lead replies, opts out, or closes. Hot leads land in one owner digest instead of an inbox pile.
+
+Status: built and tested on made-up data. Duplicates and missing-information leads flagged, sequence capped, digest exact.
+
+[Read the build page](builds/new-lead-follow-up.md)
+
+### Build 6: Quote follow-up
+
+Most quotes die of silence, not price. Nobody chases because chasing feels pushy.
+
+This build drafts polite follow-ups that get firmer as the quote ages, stops on reply, won, or lost, and holds large quotes for a personal touch. Expired quotes get flagged instead of chased. The owner digest shows what is awaiting review, what went cold, and what needs a decision.
+
+Status: built and tested on made-up data. Drafts at day 3, 7, and 21, four-touch cap, no send step in this version.
+
+[Read the build page](builds/quote-follow-up.md)
+
+### Build 7: Appointment reminders and no-show recovery
+
+A no-show burns a paid hour, and the empty slot rarely gets refilled because nobody works the waitlist in time.
+
+This build drafts reminders before the appointment, suppresses confirmed, cancelled, and opted-out clients, and offers opened slots to the waitlist in order without double-offering. The owner gets one digest of unconfirmed appointments that need a call.
+
+Status: built and tested on made-up data. Reminder timing, waitlist order, and re-run safety all verified.
+
+[Read the build page](builds/appointment-reminders.md)
+
+### Build 8: Dormant customer win-back
+
+Past customers who drifted away are the cheapest revenue a business has, and nobody works the list.
+
+This build finds customers past the dormancy line, drafts a win-back note for the highest-value ones first, and suppresses anyone who opted out, has an open complaint or unpaid balance, was contacted recently, or is still active. Only approved drafts send.
+
+Status: built and tested on made-up data. Five drafts for the top eligible customers, every suppression held.
+
+[Read the build page](builds/dormant-customer-winback.md)
+
+### Build 9: Renewal and contract expiry reminders
+
+Renewals get missed because the date that matters is not the end date. It is the last day to act before the notice window closes.
+
+This build warns the owner in stages keyed to that last day to act, drafts the renewal note only after the owner approves the terms, and says plainly when doing nothing means the contract auto-renews. Lapsed and do-not-renew agreements get flagged, not chased.
+
+Status: built and tested on made-up data. Fourteen agreements, every warning stage and trap verified.
+
+[Read the build page](builds/renewal-expiry-reminders.md)
+
+### Build 10: Maintenance-due reminders
+
+Service customers forget, and the business loses the repeat job it already earned.
+
+This build works out who is due from the last service date, drafts reminders most-overdue first up to a weekly batch cap, and suppresses anyone already booked, opted out, serviced elsewhere, or marked no longer applies. Replies come back as one booking digest. Nothing auto-books.
+
+Status: built and tested on made-up data. Eight due customers queued, batch cap and permanent suppression verified.
+
+[Read the build page](builds/maintenance-due-reminders.md)
+
+### Build 11: Refund and return reason logger
+
+Stores collect return reasons and never learn from them, because the reasons sit in a pile nobody reads.
+
+This build logs every return into a locked category list, keeps the customer's exact words, and keeps the verified cause in a separate column only a human fills. Blank or unclear reasons go to a review list instead of being guessed. The monthly report flags category spikes, like damaged items jumping from 20 to 40 percent of returns.
+
+Status: built and tested on made-up data. Spike detection, duplicate protection, and review list verified.
+
+[Read the build page](builds/return-reason-logger.md)
+
+### Build 12: Review requests with unhappy alert
+
+Happy customers forget to leave reviews. Unhappy ones do not forget, and the owner hears about it last.
+
+This build asks every customer the same way and sends every response the same thank-you with the same public review link. A low score adds one thing only: an immediate private alert to the owner with the customer's exact words, so the problem gets fixed fast. Nobody is steered away from the public link.
+
+Status: built and tested on made-up data, including proof that a score-of-1 customer still receives the public review link.
+
+[Read the build page](builds/review-requests.md)
 
 ## How working with me looks
 

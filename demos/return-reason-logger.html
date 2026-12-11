@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund and Return Reason Logger Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Refund and Return Reason Logger</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Every return gets processed, then the reason the customer gave evaporates. Each return looks like one customer's bad luck. Together they are a pattern with a price tag. This build logs every stated reason into a locked category list, holds blank or unclear reasons for a human instead of forcing them into a category, and sends a monthly pattern report with any spike flagged.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Categorize three return reasons</h3>
+    <p>Enter return reasons in the customer own words. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button. Leave one blank to see the review list.</p>
+    <form id="demo-form">
+      <label>Return reason 1
+        <input type="text" id="demo-reason1" value="too small">
+      </label>
+      <label>Return reason 2
+        <input type="text" id="demo-reason2" value="color looks nothing like the photo">
+      </label>
+      <label>Return reason 3
+        <span class="hint">Blank is allowed. It goes to the review list, never guessed.</span>
+        <input type="text" id="demo-reason3" value="">
+      </label>
+      <button type="submit" id="demo-submit">Categorize reasons</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">Categories are locked so months stay comparable. Stated reason is what the customer said. Verified cause is a separate human-only column, so customer wording is never mistaken for proven cause.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Two automations run in order. The first logs each return with the customer exact words preserved, one locked category, and a confidence flag. Duplicates are flagged and never double counted. Exchanges are counted separately at zero refund dollars. The second groups the month by category and product, totals refunded dollars, compares each category share with the baseline month, and flags any spike past the owner threshold.</p>
+  <p><strong>The human check.</strong> The build never approves, denies, or processes a refund, and never contacts a customer. Other and low-confidence rows wait on a review list. A spike is flagged with its numbers, not declared a cause.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, November damaged-or-defective returns spiked from 20 percent to 40 percent of returns and were flagged, with no other category flagged.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want your return reasons read as a pattern? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Categorizing...';
+    out.style.display = 'block';
+    out.textContent = 'Categorizing reasons...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/irjihmhajaz6iqyk5nxt2wnatugq6zi8', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reason1: document.getElementById('demo-reason1').value,
+          reason2: document.getElementById('demo-reason2').value,
+          reason3: document.getElementById('demo-reason3').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Categorize reasons';
+  });
+</script>
+</body>
+</html>

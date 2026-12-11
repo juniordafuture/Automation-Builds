@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal and Contract Expiry Reminders Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, select { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Renewal and Contract Expiry Reminders</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Contracts, memberships, maintenance agreements, and subscriptions end on a date buried in a PDF, an email thread, or somebody's memory. The date that actually matters is usually earlier: the last day to give notice. Miss that day and the agreement either lapses or auto-renews on terms nobody reviewed. This build keeps a register of agreements, warns the owner 60, 30, and 7 days before the last day to act, and writes a customer renewal draft only after the owner approves the renewal terms.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">See your real deadline</h3>
+    <p>Enter an agreement end date and its notice period. You get back the last day to act, the warning dates the owner would see, and the exact digest line. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button.</p>
+    <form id="demo-form">
+      <label>Agreement end date
+        <span class="hint">The date the agreement ends or renews.</span>
+        <input type="date" id="demo-end-date" value="2027-03-11" required>
+      </label>
+      <label>Notice period (days)
+        <span class="hint">How many days of notice the agreement requires. Use 0 if there is no notice period.</span>
+        <input type="number" id="demo-notice-days" value="30" min="0" max="365" step="1" required>
+      </label>
+      <label>Does it auto-renew?
+        <span class="hint">Yes means doing nothing renews it on the end date.</span>
+        <select id="demo-auto-renews">
+          <option value="Yes" selected>Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+      <button type="submit" id="demo-submit">Show my warning dates</button>
+    </form>
+    <p id="demo-result"></p>
+    <p class="note">Demo only. It runs on the values you enter and keeps nothing.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Three automations run inside the client's own Make account. The first checks the agreement register and records staged owner warnings keyed to the last day to act, which is the end date minus the notice period. A customer draft is written only where the owner has already approved the renewal terms, and the draft waits for approval. The second sends the owner one digest naming every agreement warned, with auto-renew warnings spelled out plainly. The third sends only drafts the owner marked approved, then stamps the row.</p>
+  <p>The owner is always warned before any customer is contacted. Agreements marked do not renew get owner wind-down warnings only, never a customer draft. The build never renews, cancels, or signs anything.</p>
+
+  <footer>
+    <p>Built by Dwayne Saxton. Human approval before anything goes out.</p>
+  </footer>
+</div>
+<script>
+  var form = document.getElementById('demo-form');
+  var result = document.getElementById('demo-result');
+  var button = document.getElementById('demo-submit');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    button.disabled = true;
+    result.style.display = 'block';
+    result.textContent = 'Working out your warning dates...';
+    fetch('https://hook.us1.make.com/7xin89itzknr4vmlpoz5ukh0hayfkw1a', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        end_date: document.getElementById('demo-end-date').value,
+        notice_days: Number(document.getElementById('demo-notice-days').value),
+        auto_renews: document.getElementById('demo-auto-renews').value
+      })
+    }).then(function (response) {
+      return response.text();
+    }).then(function (text) {
+      result.textContent = text;
+      button.disabled = false;
+    }).catch(function () {
+      result.textContent = 'The demo could not be reached just now. Please try again in a moment.';
+      button.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>

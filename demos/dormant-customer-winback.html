@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dormant Customer Win-Back Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; max-width: 320px; padding: 8px 10px; margin: 4px 0 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dormant Customer Win-Back</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Past customers quietly stop coming back. The owner pays to find new customers while the list of people who already bought once sits untouched, because noticing who went quiet and writing a personal check-in is manual work that never gets scheduled. This build finds dormant customers, drafts a short check-in from their own purchase history, and holds every draft for the owner to approve.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">See the check-in and the suppression checklist</h3>
+    <p>Enter a business type, a sample customer first name, what they last bought, and how many months ago. You get the draft check-in the owner would review, plus the checklist that decides who gets contacted and who never does. Try a small months number to see a recently active customer suppressed with no draft. Nothing is saved and no email is sent. The example values are already filled in, so you can just press the button.</p>
+    <form id="demo-form">
+      <label>Business type
+        <span class="hint">For example home cleaning, dental clinic, or auto repair.</span>
+        <input type="text" id="demo-business" value="home cleaning" required>
+      </label>
+      <label>Customer first name
+        <span class="hint">A sample name, for example Maya.</span>
+        <input type="text" id="demo-name" value="Maya" required>
+      </label>
+      <label>Last item or service
+        <span class="hint">What they bought last time, for example spring yard cleanup.</span>
+        <input type="text" id="demo-item" value="spring yard cleanup" required>
+      </label>
+      <label>Months since that purchase
+        <span class="hint">The demo dormancy threshold is 6 months. Below that, no draft is written.</span>
+        <input type="number" id="demo-months" value="9" min="0" max="120" step="1" required>
+      </label>
+      <button type="submit" id="demo-submit">Draft the check-in</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">In the full build the suppression checks read real records: opted-out customers are never drafted, open complaints and unpaid balances are suppressed, a cooldown stops repeat win-back notes, and recently active customers are left alone. Drafts are templated from the customer record and held for the owner to approve, edit, or skip.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>One automation reads the customer list, applies the suppression rules, and drafts check-ins for dormant customers in a batch the owner can actually read, highest lifetime spend first. A second automation sends only the drafts the owner marked Approved, stamps the contact date so the cooldown starts, and leaves skipped customers alone.</p>
+  <p><strong>The human check.</strong> Nothing sends until the owner approves the exact wording. The build never offers a discount on its own. If the owner wants an offer, they write it into the approved draft.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, the five highest-spend eligible customers got drafts, opted-out, cooldown, open-issue, no-email, and recently active customers were all suppressed with reasons, and only owner-approved drafts sent.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want your quiet customers checked in on, politely and on schedule? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Drafting...';
+    out.style.display = 'block';
+    out.textContent = 'Drafting your check-in.';
+    try {
+      var res = await fetch('https://hook.us1.make.com/r7lvihmkdzy33ph9h8rlcoz1eejtu70s', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_type: document.getElementById('demo-business').value,
+          customer_name: document.getElementById('demo-name').value,
+          last_item: document.getElementById('demo-item').value,
+          months_since_purchase: Number(document.getElementById('demo-months').value)
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Draft the check-in';
+  });
+</script>
+</body>
+</html>
