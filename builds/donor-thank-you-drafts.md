@@ -1,6 +1,6 @@
 # Build 3: Donor thank-you drafts
 
-<!-- DEMO LINK PLACEHOLDER: replace this line with the live demo form link when the demo page is published. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/donor-thank-you-drafts.html)**
 
 ## The problem
 

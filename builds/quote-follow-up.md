@@ -1,5 +1,7 @@
 # Quote follow-up
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/quote-follow-up.html)**
+
 **Try it live:** [demo form](DEMO_LINK_PLACEHOLDER). Enter your business type, a quote amount, and how many days ago the quote was sent, and get the follow-up draft for that age of quote. Nothing is saved and no email is sent.
 
 ## The problem

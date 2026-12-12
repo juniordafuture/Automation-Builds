@@ -1,5 +1,7 @@
 # New lead follow-up
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/new-lead-follow-up.html)**
+
 **Try it live:** [demo form](../demos/new-lead-follow-up.html). Enter your business type and what a lead asked for, and get the instant reply draft plus the follow-up sequence back. Nothing is saved and no email is sent.
 
 ## The problem

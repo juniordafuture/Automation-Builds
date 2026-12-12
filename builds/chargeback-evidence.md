@@ -1,6 +1,6 @@
 # Chargeback evidence pack
 
-<!-- DEMO LINK PLACEHOLDER: demo scenario created and verified December 12, 2026. Add the live demo link here once the demo page is published. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/chargeback-evidence.html)**
 
 ## The problem
 

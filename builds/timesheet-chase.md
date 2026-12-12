@@ -1,5 +1,7 @@
 # Timesheet chase
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/timesheet-chase.html)**
+
 Demo form page is in this repo at demos/timesheet-chase.html. The public try-it link goes live once GitHub Pages is enabled for this repo. Nothing is saved and no email is sent by the demo.
 
 ## The problem

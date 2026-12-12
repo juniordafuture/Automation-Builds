@@ -1,5 +1,7 @@
 # Build 2: AI support bot billing audit
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/support-bot-billing-audit.html)**
+
 ## The problem
 
 AI support bots bill stores for every chat they mark "solved." The store pays for each claimed solve whether or not the shopper's problem actually went away. If the same shopper returns the item or gets a refund two days later, the chat was billed as solved and nothing was fixed.

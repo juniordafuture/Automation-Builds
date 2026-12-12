@@ -1,5 +1,7 @@
 # Certification and license expiry tracker
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/certification-expiry.html)**
+
 **Try it live:** demo form page at demos/certification-expiry.html in this repo, public try-it link pending GitHub Pages. Enter a credential name and an expiry date, and get back the warning schedule it would follow, the dates each warning would fire, and the digest line the owner would see. Nothing is saved and no email is sent.
 
 ## The problem

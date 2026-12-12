@@ -1,6 +1,6 @@
 # Refund and return reason logger
 
-<!-- DEMO LINK PLACEHOLDER: link the live demo page here once demos/return-reason-logger.html is published. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/return-reason-logger.html)**
 
 ## The problem
 

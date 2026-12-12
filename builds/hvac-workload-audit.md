@@ -1,5 +1,7 @@
 # HVAC pre-hire workload audit
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/hvac-workload-audit.html)**
+
 Demo form page is in this repo at demos/hvac-workload-audit.html. The public try-it link goes live once GitHub Pages is enabled for this repo. Nothing is saved and no email is sent by the demo.
 
 ## The problem

@@ -1,6 +1,6 @@
 # Job photo log and client update
 
-<!-- DEMO LINK PLACEHOLDER: add the demo page link here once GitHub Pages publishing is live. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/job-photo-log.html)**
 
 ## The problem
 

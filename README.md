@@ -11,7 +11,7 @@ Every build here follows the same rules:
 
 ## Try one live
 
-Build 1 has a working demo. Type in an invoice and get the draft reminder back in under a second. Nothing is emailed and nothing is saved. Demo pages for the newer builds are in this repo under demos/. Public try-it links go live once GitHub Pages is enabled for this repo.
+Every build has a working demo. Type in made-up details and get the result back in seconds. Nothing is emailed and nothing is saved. Each build page below links its own demo.
 
 **[Try the live demo](https://juniordafuture.github.io/cybersecurity-portfolio/automation/)**
 

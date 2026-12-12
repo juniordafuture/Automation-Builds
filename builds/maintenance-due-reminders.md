@@ -1,6 +1,6 @@
 # Maintenance-due reminders
 
-<!-- DEMO LINK PLACEHOLDER: add the live demo form link here once the demo page is published. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/maintenance-due-reminders.html)**
 
 ## The problem
 

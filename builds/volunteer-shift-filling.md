@@ -1,5 +1,7 @@
 # Volunteer shift filling
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/volunteer-shift-filling.html)**
+
 Demo form page is in this repo at demos/volunteer-shift-filling.html. The public try-it link goes live once GitHub Pages is enabled for this repo. Nothing is saved and no email is sent by the demo.
 
 ## The problem

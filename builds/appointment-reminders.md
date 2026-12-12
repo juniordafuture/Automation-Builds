@@ -1,6 +1,6 @@
 # Appointment reminders and no-show recovery
 
-<!-- DEMO LINK PLACEHOLDER: add the live demo form link here once the demo page is published. -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/appointment-reminders.html)**
 
 ## The problem
 

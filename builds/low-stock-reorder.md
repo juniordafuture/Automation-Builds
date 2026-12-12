@@ -1,6 +1,6 @@
 # Low-stock reorder alerts
 
-<!-- DEMO LINK PLACEHOLDER: link demos/low-stock-reorder.html here once published and the demo scenario is live -->
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/low-stock-reorder.html)**
 
 ## The problem
 

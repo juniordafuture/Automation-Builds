@@ -1,5 +1,7 @@
 # Meeting notes to action items
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/meeting-action-items.html)**
+
 Demo form page is in this repo at demos/meeting-action-items.html. The public try-it link goes live once GitHub Pages is enabled for this repo. Nothing is saved and no email is sent by the demo.
 
 ## The problem

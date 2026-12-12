@@ -1,5 +1,7 @@
 # Receipt capture and expense log
 
+**[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/receipt-capture.html)**
+
 Demo form page is in this repo at demos/receipt-capture.html. The public try-it link goes live once GitHub Pages is enabled for this repo. Nothing is saved and no email is sent by the demo.
 
 ## The problem
