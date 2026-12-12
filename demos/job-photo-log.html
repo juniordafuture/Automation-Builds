@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Photo Log and Client Update Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input { width: 100%; max-width: 420px; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Job Photo Log and Client Update</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Contractors, cleaners, and property managers finish work in places the customer never sees, then argue about it later from memory. The photos usually exist, scattered across crew phones and text threads. This build files crew photos by job with consistent names, checks every completed job for the Before and After pair that settles arguments, flags a missing side the same day while a retake may still be possible, and drafts the client update for owner approval. Nothing reaches a customer automatically.</p>
+  <p>Honest limit up front: this is simple automation. It files, checks, and drafts. It cannot make crews take photos and cannot judge whether a photo proves the work was done well.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <p>Enter a job and how many photos of each type were taken. You get the completeness verdict and a sample completion pack. No photo uploads, nothing saved, no email sent.</p>
+    <form id="demo-form">
+      <label>Job name
+        <span class="hint">For example, Maple Street kitchen repaint.</span>
+        <input name="job_name" value="Maple Street kitchen repaint">
+      </label>
+      <label>Before photos
+        <input name="before_count" value="2" inputmode="numeric">
+      </label>
+      <label>During photos
+        <input name="during_count" value="3" inputmode="numeric">
+      </label>
+      <label>After photos
+        <input name="after_count" value="2" inputmode="numeric">
+      </label>
+      <button type="submit" id="demo-button">Check completeness</button>
+    </form>
+    <p class="note">Try After photos with Before set to 0. That is the dispute trap this build exists to catch.</p>
+    <div id="demo-result"></div>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Intake files each crew submission under its job with a consistent name. Unknown job IDs and missing photo types are held in Needs sorting, never guessed into a job. Duplicates are noted, never deleted. The completeness check flags completed jobs missing a Before or After set the same day. The completion pack is drafted from the log and held until the owner approves, edits, and sends it, or keeps it on file for disputes.</p>
+
+  <footer>Built with Make.com. Tested on made-up data. Human approval before anything goes out.</footer>
+</div>
+<script>
+document.getElementById('demo-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var btn = document.getElementById('demo-button');
+  var out = document.getElementById('demo-result');
+  btn.disabled = true; btn.textContent = 'Checking...';
+  out.style.display = 'block'; out.textContent = 'Checking...';
+  var data = {};
+  new FormData(e.target).forEach(function (v, k) { data[k] = v; });
+  try {
+    var r = await fetch('https://hook.us1.make.com/2shx962w80oah9dolnlcxwry3cpn6sdi', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+    });
+    out.textContent = await r.text();
+  } catch (err) {
+    out.textContent = 'The demo could not be reached just now. Please try again in a moment.';
+  }
+  btn.disabled = false; btn.textContent = 'Check completeness';
+});
+</script>
+</body>
+</html>

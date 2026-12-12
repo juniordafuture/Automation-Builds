@@ -237,6 +237,56 @@ Status: built and tested on made-up data. Twelve credentials, staged warnings fi
 
 [Read the build page](builds/certification-expiry.md)
 
+### Build 23: Document expiry tracker
+
+Leases, insurance policies, and permits expire quietly, and the auto-renew trap is the date nobody watches: the last day to cancel.
+
+This build tracks every document, warns in stages keyed to the last day to act instead of the expiry date, drafts renewal requests for the owner to approve, and names unowned documents instead of dropping them. It is the same expiry engine as Builds 9 and 22, pointed at company documents.
+
+Status: built and tested on made-up data. Eight warnings on the first pass, the auto-renew lease warned on its cancel date, renewed and closed documents silent.
+
+[Read the build page](builds/document-expiry.md)
+
+### Build 24: Grant deadline and report tracker
+
+Nonprofits lose grants they already won by missing a report deadline nobody owned.
+
+This build generates the checklist for each grant, warns in stages before application and report deadlines, names overdue checklist items and unowned grants in one digest, and keeps passed, rolling, and submitted grants quiet.
+
+Status: built and tested on made-up data. Checklist generated with overdue items named, warnings fired at the right stages, re-runs duplicated nothing.
+
+[Read the build page](builds/grant-deadlines.md)
+
+### Build 25: Job photo log and client update
+
+Before and after photos prove the work, until they sit unsorted in a camera roll and the dispute arrives.
+
+This build files job photos under consistent names, holds anything it cannot sort instead of guessing, flags jobs missing Before or After photos the same day, and drafts the client update for the owner to approve. Nothing sends to the client automatically.
+
+Status: built and tested on made-up data. Eleven photos filed, two held for sorting, one duplicate caught, missing-photo jobs flagged.
+
+[Read the build page](builds/job-photo-log.md)
+
+### Build 26: Chargeback evidence pack
+
+A chargeback gives the store days to prove the sale was real, and the proof is scattered across systems.
+
+This build gathers the order, delivery, and customer communication evidence into one pack, names exactly what is missing without claiming it exists, surfaces refunds issued before the dispute, and counts down the deadline. Every pack waits for a human to review and submit.
+
+Status: built and tested on made-up data. Ready packs assembled, missing delivery proof named, past-deadline case marked lost by default, nothing submitted.
+
+[Read the build page](builds/chargeback-evidence.md)
+
+### Build 27: Low-stock reorder alerts
+
+Stockouts get discovered at the shelf, and the reorder happens in a panic at whatever price.
+
+This build watches stock against reorder points, escalates zero stock, names items with no supplier instead of drafting around them, and holds grouped draft orders per supplier for the owner to approve. Nothing is ordered automatically.
+
+Status: built and tested on made-up data. Six alert lines exact, two grouped draft orders held, snooze and re-run rules verified.
+
+[Read the build page](builds/low-stock-reorder.md)
+
 ## How working with me looks
 
 1. **Demo first.** You try the build live, on made-up data, before anything is set up.
