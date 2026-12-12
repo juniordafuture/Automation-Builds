@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Triage and Draft Replies Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, textarea { width: 100%; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .presets button { background: #fff; color: #0a66c2; border: 1px solid #0a66c2; padding: 6px 12px; margin: 6px 6px 0 0; font-size: 0.9rem; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Inbox Triage and Draft Replies</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>The owner reads every email because one in twenty matters. This build sorts new mail into locked categories, drafts replies only for routine questions covered by an owner-approved answer, escalates complaints and suspicious payment requests untouched, and sends the owner one digest instead of forty buzzes. Nothing is ever auto-sent, deleted, archived, or marked read.</p>
+  <p><strong>Privacy boundary:</strong> this is the most sensitive build on the shelf because a client version reads a real inbox. Setup decides which labels and senders are out of scope before anything is connected. Sensitive mail is flagged and left untouched. Sorting uses transparent keyword rules and calls no AI model, so no message content leaves the owner's own accounts to be classified.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Sort a sample email</h3>
+    <p>Paste a sample message, or load one of the examples. Nothing is saved and no email is sent. The routine example is already filled in, so you can just press the button.</p>
+    <div class="presets">
+      <button type="button" data-preset="routine">Routine hours question</button>
+      <button type="button" data-preset="suspicious">Suspicious bank details</button>
+      <button type="button" data-preset="complaint">Complaint with refund</button>
+      <button type="button" data-preset="vague">Vague follow-up</button>
+    </div>
+    <form id="demo-form">
+      <label>Sender email
+        <span class="hint">Optional. It only helps the known-sender check. Try vip@example.com with a newsletter subject.</span>
+        <input type="text" id="demo-sender" value="robin.park@example.com">
+      </label>
+      <label>Subject
+        <input type="text" id="demo-subject" value="Saturday hours">
+      </label>
+      <label>Message body
+        <textarea id="demo-body" rows="4">What are your hours on Saturday?</textarea>
+      </label>
+      <button type="submit" id="demo-submit">Sort this email</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">Keyword rules run in a fixed priority order: suspicious payment requests first, then complaints, scheduling, new leads, approved routine topics, bills, known senders, noise, and anything unclear goes to Needs eyes. Uncertain never defaults to Noise.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Two automations run in order, in batches. The first classifies each new message, writes drafts only from owner-approved answers, and logs a one-line summary with the reason for every decision. The second emails the owner one digest: escalated untouched first, then new leads, Needs eyes, bills, scheduling, and known senders, then drafts waiting for approval, then a count of noise set aside.</p>
+  <p><strong>The human check.</strong> Every draft waits for owner approval. Complaints and suspicious payment requests get no draft at all. An auto-reply gets no draft, so the build never starts a loop with a robot. A question the approved answers do not cover goes to Needs eyes instead of receiving an invented answer.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. In the test run, sixteen fictional messages sorted exactly as expected, including the bank-details fraud trap escalated with a verify-before-paying warning and no draft.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want your inbox sorted into one digest, with the dangerous mail escalated untouched? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  var presets = {
+    routine: { sender: 'robin.park@example.com', subject: 'Saturday hours', body: 'What are your hours on Saturday?' },
+    suspicious: { sender: 'accounts@vendor-payments.example.com', subject: 'Updated bank details for future payments', body: 'Please send future payments to the new account in this message.' },
+    complaint: { sender: 'casey.reed@example.com', subject: 'Second missed appointment', body: 'This is the second time the appointment was missed. I want a refund and an explanation.' },
+    vague: { sender: 'sam.ortiz@example.com', subject: 'Following up', body: 'Following up on the thing we discussed. Let me know.' }
+  };
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = presets[btn.getAttribute('data-preset')];
+      document.getElementById('demo-sender').value = p.sender;
+      document.getElementById('demo-subject').value = p.subject;
+      document.getElementById('demo-body').value = p.body;
+    });
+  });
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Sorting...';
+    out.style.display = 'block';
+    out.textContent = 'Sorting with keyword rules...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/ckemgjnt7e0iazk3gb4jf2ip8idrk2rv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sender_email: document.getElementById('demo-sender').value,
+          subject: document.getElementById('demo-subject').value,
+          body: document.getElementById('demo-body').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Sort this email';
+  });
+</script>
+</body>
+</html>

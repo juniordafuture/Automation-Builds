@@ -11,7 +11,7 @@ Every build here follows the same rules:
 
 ## Try one live
 
-Build 1 has a working demo. Type in an invoice and get the draft reminder back in under a second. Nothing is emailed and nothing is saved. Demo pages for the newer builds are on the way.
+Build 1 has a working demo. Type in an invoice and get the draft reminder back in under a second. Nothing is emailed and nothing is saved. Demo pages for the newer builds are in this repo under demos/. Public try-it links go live once GitHub Pages is enabled for this repo.
 
 **[Try the live demo](https://juniordafuture.github.io/cybersecurity-portfolio/automation/)**
 
@@ -136,6 +136,106 @@ This build asks every customer the same way and sends every response the same th
 Status: built and tested on made-up data, including proof that a score-of-1 customer still receives the public review link.
 
 [Read the build page](builds/review-requests.md)
+
+### Build 13: Receipt capture and expense log
+
+Receipts live in truck consoles, coat pockets, and photo rolls, then become bookkeeper cleanup fees at month end.
+
+This build turns each receipt into a draft row with a suggested category, holds rows that fail arithmetic, duplicate, or confidence checks, and totals only owner-approved rows in the monthly summary. A blurry total stays blank instead of guessed. This version parses labeled receipt text with rules and does not claim photo or OCR extraction.
+
+Status: built and tested on made-up data. Fifteen receipts, tip mismatch held, duplicate flagged, approved monthly total matched the hand sum.
+
+[Read the build page](builds/receipt-capture.md)
+
+### Build 14: Meeting notes to action items
+
+Decisions get made in meetings and evaporate. Nobody owns the follow-up, so the same item returns next week.
+
+This build extracts structured decision, action, and question lines with the exact source line attached, flags missing owners and dates instead of inventing them, and digests reminders until items are confirmed done. Free-form transcript parsing is not claimed in this version.
+
+Status: built and tested on made-up data. Exact owners and dates kept, unassigned items flagged, contradicting decisions both retained.
+
+[Read the build page](builds/meeting-action-items.md)
+
+### Build 15: Inbox triage and draft replies
+
+The owner reads every email because one in twenty matters, so the one that matters waits behind the noise.
+
+This build sorts lead, customer, bill, and noise with transparent keyword rules, drafts routine replies from owner-approved answers, and escalates complaints and sensitive mail untouched. Nothing auto-sends, and nothing is deleted, archived, or marked read.
+
+Status: built and tested on made-up data. Sixteen messages sorted, a suspicious bank-details change escalated with a verify-before-paying warning and no draft.
+
+[Read the build page](builds/inbox-triage.md)
+
+### Build 16: Intake form to records
+
+Clients fill out forms, staff retype them into the real system, and errors and duplicates creep in.
+
+This build validates each submission before any record exists, holds possible duplicates with the existing record named, and promotes clean submissions once. Sensitive notes stay in staging instead of spreading into destination records.
+
+Status: built and tested on made-up data. Four clean submissions promoted, duplicates held without merging, a repeated submission ignored.
+
+[Read the build page](builds/intake-form-records.md)
+
+### Build 17: Timesheet chase
+
+Payroll waits on missing timesheets every cycle, and somebody spends the day before payday sending reminders.
+
+This build reads status fresh each run, nudges missing and incomplete sheets on a capped rhythm, suppresses approved leave and other exemptions with reasons, and escalates to the manager. No hours values are modified.
+
+Status: built and tested on made-up data. Twelve employees, three-nudge cap held, the manager chased like everyone else with no exemption.
+
+[Read the build page](builds/timesheet-chase.md)
+
+### Build 18: Applicant screening and scheduling
+
+Good applicants get hired elsewhere while resumes sit unread, and silence costs the next posting too.
+
+This build scores applications against the posting must-haves with evidence, drafts a reply for every applicant, and digests a shortlist. A human decides. It never emails an applicant, sets a decision, or rejects anyone on its own.
+
+Status: built and tested on made-up data. Ten applications, keyword stuffing without specifics matched 0 of 3, human gate proven.
+
+[Read the build page](builds/applicant-screening.md)
+
+### Build 19: New hire onboarding runner
+
+Day one arrives and accounts, paperwork, and equipment are not ready, because the checklist lived in the owner's head.
+
+This build generates checklists from start dates, chases each step with held owner reminders, marks overdue steps Blocked, and digests blockers before day one. Nothing is sent to the new hire automatically, and nothing is provisioned by the build.
+
+Status: built and tested on made-up data. Five hires, withdrawn hire suppressed, re-runs duplicated nothing.
+
+[Read the build page](builds/onboarding-runner.md)
+
+### Build 20: Volunteer shift filling
+
+Shifts go unfilled because scheduling lives in texts and memory, and the reliable volunteer burns out.
+
+This build proposes a roster from availability, rested volunteers first, marks gaps early, and holds every assignment as Proposed until a human confirms. Nobody is contacted by the automation.
+
+Status: built and tested on made-up data. Fourteen volunteers, four shifts fully proposed, two gaps named, fairness and overlap rules held.
+
+[Read the build page](builds/volunteer-shift-filling.md)
+
+### Build 21: HVAC pre-hire workload audit
+
+Owners hire a dispatcher when the real problem may be dispatch software that was never set up right.
+
+This is an audit service powered by a build, presented plainly as the weakest shelf fit. It counts calls, dispatch, and invoicing for five days, then drafts a hold-or-hire lean against thresholds agreed before tracking started. The judgment stays human.
+
+Status: built and tested on made-up data. Opposite test weeks produced opposite leans, the edge week refused a confident call.
+
+[Read the build page](builds/hvac-workload-audit.md)
+
+### Build 22: Certification and license expiry tracker
+
+Expired certifications get discovered during an audit or after an incident, when the scramble costs the most.
+
+This build tracks every credential and warns at 90, 30, and 7 days, each stage once, with expired and unowned credentials escalated. It is the renewal expiry engine pointed at staff credentials, one engine charged once, not a separate invention.
+
+Status: built and tested on made-up data. Twelve credentials, staged warnings fired once without repeats, unowned credential named.
+
+[Read the build page](builds/certification-expiry.md)
 
 ## How working with me looks
 

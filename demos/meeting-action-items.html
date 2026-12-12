@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Notes to Action Items Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  textarea { width: 100%; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; margin-top: 16px; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Meeting Notes to Action Items</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Plenty of tools take meeting notes. Note-taking is not the problem. The problem is the two weeks after the meeting, when the commitment made out loud evaporates and the same item lands back on the agenda. This build is the follow-through: extract the items, hold them for a human to confirm, then chase them on a weekly digest until they are done or dropped.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Extract items from structured note lines</h3>
+    <p>One tagged line per item. Edit the sample or paste your own. Nothing is saved and no email is sent. Extraction is rules-based from the tagged lines, no AI call, so an owner or date that is not written down stays flagged instead of invented.</p>
+    <form id="demo-form">
+      <label for="demo-notes">Meeting notes
+        <span class="hint">DECISION | text. ACTION | owner or unassigned | YYYY-MM-DD or none | text. QUESTION | text.</span>
+      </label>
+      <textarea id="demo-notes" rows="8">DECISION | Move the weekly operations meeting from Mondays to Tuesdays starting in January
+ACTION | Maria Lopez | 2026-12-18 | Send the revised vendor proposal to the board
+ACTION | unassigned | none | Check on the permit status with the city
+QUESTION | Should we look at hiring a part-time coordinator in the spring?
+Long discussion about parking. No tag on this line, so it is ignored.</textarea>
+      <button type="submit" id="demo-submit">Extract items</button>
+    </form>
+    <div id="demo-result"></div>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Extracted items land as Unconfirmed with the exact source line attached. A named human confirms each one, and only then does the weekly digest track and chase it: overdue first, due this week, completed, plus unconfirmed items past expiry listed once as needing a decision and then dropped. Decisions are listed with their meeting dates, so a newer decision that contradicts an older one is visible. The build reports the contradiction. People resolve it.</p>
+  <p class="note">The build never chases anyone about an unconfirmed item and never marks anything complete. Owners mark their own items done.</p>
+
+  <footer>
+    Built and verified December 11, 2026, on test data only. Demo runs on a webhook and only responds to submissions.
+  </footer>
+</div>
+<script>
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Extracting...';
+    out.style.display = 'block';
+    out.textContent = 'Extracting items...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/2u5clkexqndit4311qod23ucc4s88iu7', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          notes: document.getElementById('demo-notes').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Extract items';
+  });
+</script>
+</body>
+</html>

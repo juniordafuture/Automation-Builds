@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Runner - Live Demo</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f6f7f9; color: #1c2333; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p.lede { color: #475069; line-height: 1.5; margin: 0 0 24px; }
+  form { background: #fff; border: 1px solid #dde2ea; border-radius: 12px; padding: 20px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, select { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #c6cedd; border-radius: 8px; font-size: 16px; background: #fff; }
+  button { margin-top: 20px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #1c2333; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #result { display: none; margin-top: 20px; background: #fff; border: 1px solid #dde2ea; border-radius: 12px; padding: 20px; white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
+  .note { color: #6b7488; font-size: 13px; margin-top: 16px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>New hire onboarding runner</h1>
+  <p class="lede">Day one should not arrive with no laptop, no accounts, and nobody sure who was supposed to do what. Pick a role type and a start date to see the full checklist with owners and due dates, including which steps are already late if the start date is close.</p>
+  <form id="demo">
+    <label for="role_type">Role type</label>
+    <select id="role_type" name="role_type" required>
+      <option value="Office" selected>Office</option>
+      <option value="Field crew">Field crew</option>
+    </select>
+    <label for="start_date">Start date</label>
+    <input id="start_date" name="start_date" type="date" value="2026-12-21" required>
+    <button id="submit" type="submit">Generate the checklist</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <p class="note">Demo only. This generates a plan. Nothing is sent and nothing is saved. In the full build, reminders go to staff owners only, overdue steps escalate to the owner, the welcome message is drafted for the owner to send, and nothing is ever sent to the new hire automatically.</p>
+</main>
+<script>
+  const form = document.getElementById('demo');
+  const result = document.getElementById('result');
+  const button = document.getElementById('submit');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Generating...';
+    result.style.display = 'block';
+    result.textContent = 'Generating the checklist...';
+    const payload = {
+      role_type: document.getElementById('role_type').value,
+      start_date: document.getElementById('start_date').value
+    };
+    try {
+      const response = await fetch('https://hook.us1.make.com/myaow6yuxfvp3wvtrf0ru7tar117hqor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      result.textContent = await response.text();
+    } catch (error) {
+      result.textContent = 'The demo could not be reached just now. Please try again in a moment.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Generate the checklist';
+    }
+  });
+</script>
+</body>
+</html>

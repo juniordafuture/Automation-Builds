@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Capture and Expense Log Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, textarea { width: 100%; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  textarea { min-height: 72px; }
+  .examples button { background: #eef3f8; color: #0a66c2; margin: 6px 6px 0 0; padding: 6px 12px; font-size: 0.9rem; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Receipt Capture and Expense Log</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>Receipts live in truck consoles, inboxes, and photo rolls, then month end turns into a shoebox handed to a bookkeeper at cleanup rates. This build turns each receipt into a draft expense row, checks the arithmetic, flags duplicates and unreadable reads, and totals only what the owner approves. Catching problems is the product, so the messy examples are part of the demo.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Draft an expense row from a receipt</h3>
+    <p>Pick an example or paste your own in the same format. Use a dash for anything not shown. Nothing is saved and no email is sent.</p>
+    <div class="examples">
+      <button type="button" data-example="clean">Clean receipt</button>
+      <button type="button" data-example="tip">Handwritten tip mismatch</button>
+      <button type="button" data-example="duplicate">Duplicate submission</button>
+      <button type="button" data-example="blurry">Blurry, total cut off</button>
+    </div>
+    <form id="demo-form">
+      <label>Receipt text
+        <span class="hint">Vendor | YYYY-MM-DD | Items | Subtotal | Discount | Tax | Total | Currency | Payment | Notes</span>
+        <textarea id="demo-receipt">BrightPath Hardware | 2026-12-03 | lumber and screws | 100.00 | 0 | 8.00 | 108.00 | USD | Visa | clear photo</textarea>
+      </label>
+      <label>Existing row vendor (optional, for the duplicate check)
+        <input type="text" id="demo-prior-vendor" value="">
+      </label>
+      <label>Existing row date (optional)
+        <input type="text" id="demo-prior-date" value="" placeholder="YYYY-MM-DD">
+      </label>
+      <label>Existing row total (optional)
+        <input type="text" id="demo-prior-total" value="">
+      </label>
+      <button type="submit" id="demo-submit">Draft expense row</button>
+    </form>
+    <div id="demo-result"></div>
+    <p class="note">Demo only. The draft row is held for owner review. Nothing is posted to accounting software and nothing is filed.</p>
+  </div>
+
+  <footer>Built with Make. Test data only in the portfolio version. The owner approves every row before it counts.</footer>
+</div>
+<script>
+  var examples = {
+    clean: { text: "BrightPath Hardware | 2026-12-03 | lumber and screws | 100.00 | 0 | 8.00 | 108.00 | USD | Visa | clear photo", vendor: "", date: "", total: "" },
+    tip: { text: "Corner Table Restaurant | 2026-12-05 | client lunch | 80.00 | 0 | 6.40 | 96.40 | USD | Visa | handwritten tip added", vendor: "", date: "", total: "" },
+    duplicate: { text: "BrightPath Hardware | 2026-12-03 | lumber and screws | 100.00 | 0 | 8.00 | 108.00 | USD | Visa | same receipt photographed again", vendor: "BrightPath Hardware", date: "2026-12-03", total: "108.00" },
+    blurry: { text: "BrightPath Hardware | 2026-12-06 | paint cans, blurry photo, total cut off | - | 0 | - | - | USD | Cash | blurry, total cut off", vendor: "", date: "", total: "" }
+  };
+  document.querySelectorAll("[data-example]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ex = examples[btn.getAttribute("data-example")];
+      document.getElementById("demo-receipt").value = ex.text;
+      document.getElementById("demo-prior-vendor").value = ex.vendor;
+      document.getElementById("demo-prior-date").value = ex.date;
+      document.getElementById("demo-prior-total").value = ex.total;
+    });
+  });
+  document.getElementById("demo-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("demo-submit");
+    var out = document.getElementById("demo-result");
+    btn.disabled = true;
+    out.style.display = "block";
+    out.textContent = "Reading the receipt and running the checks...";
+    try {
+      var res = await fetch("https://hook.us1.make.com/54ng3qm8xe9o4ajfpexhhb2c2wixrad6", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          receipt_text: document.getElementById("demo-receipt").value,
+          prior_vendor: document.getElementById("demo-prior-vendor").value,
+          prior_date: document.getElementById("demo-prior-date").value,
+          prior_total: document.getElementById("demo-prior-total").value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = "The demo could not be reached just now. Please try again in a moment.";
+    }
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>

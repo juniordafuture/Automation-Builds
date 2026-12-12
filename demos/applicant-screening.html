@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applicant Screening and Scheduling Demo | Dwayne Saxton</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1c1c1e; background: #f5f5f7; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { border-bottom: 3px solid #0a66c2; padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 12px; }
+  .links a { color: #0a66c2; text-decoration: none; margin-right: 16px; font-weight: 600; }
+  .links a:hover { text-decoration: underline; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 6px; }
+  p { margin: 8px 0; }
+  .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .badge { display: inline-block; background: #e8f3e8; color: #1d6b1d; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+  label { display: block; font-weight: 600; margin-top: 14px; }
+  .hint { display: block; color: #555; font-size: 0.9rem; font-weight: 400; }
+  input, textarea { width: 100%; padding: 8px 10px; margin: 4px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+  button { background: #0a66c2; color: #fff; border: none; border-radius: 6px; padding: 10px 18px; margin-top: 18px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .presets button { background: #fff; color: #0a66c2; border: 1px solid #0a66c2; padding: 6px 12px; margin: 6px 6px 0 0; font-size: 0.9rem; }
+  #demo-result { white-space: pre-wrap; background: #f0f4f8; border-radius: 8px; padding: 12px 16px; display: none; font-family: inherit; }
+  .note { color: #555; font-size: 0.9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #ddd; color: #777; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Applicant Screening and Scheduling</h1>
+    <p class="sub">Automation Builds by Dwayne Saxton</p>
+    <p class="links">
+      <a href="../">All builds</a>
+      <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>
+      <a href="https://github.com/juniordafuture/Automation-Builds">GitHub</a>
+    </p>
+  </header>
+
+  <p>A small business posts a job and the applications sit unread while the strongest people get hired somewhere else. This build reads every application against the posting, shows the evidence, drafts a reply to every applicant, and hands the owner a shortlist that takes minutes to decide on.</p>
+  <p><strong>Strict human gate:</strong> the automation may sort, summarize evidence against the stated must-haves, and draft. It never rejects anyone, never advances anyone, and never emails an applicant. Every advance or decline decision is a human decision. Only the stated must-haves are checked. Names, schools, gaps, and protected characteristics or proxies are not scored. Not mentioned means missing information, never a failure.</p>
+
+  <div class="card">
+    <span class="badge">Try it yourself</span>
+    <h3 style="margin-top:4px;">Score one made-up application</h3>
+    <p>Use a made-up application only. Nothing is saved and no email is sent. The clear-match example is already filled in, so you can just press the button.</p>
+    <div class="presets">
+      <button type="button" data-preset="match">Clear match</button>
+      <button type="button" data-preset="missing">Missing information</button>
+      <button type="button" data-preset="contradicted">Cannot work weekends</button>
+      <button type="button" data-preset="empty">Almost empty</button>
+    </div>
+    <form id="demo-form">
+      <label>Role title
+        <input type="text" id="demo-role" value="Front desk coordinator">
+      </label>
+      <label>Must-have 1 keyword phrase
+        <span class="hint">Short phrase the application would use, for example customer service.</span>
+        <input type="text" id="demo-mh1" value="customer service">
+      </label>
+      <label>Must-have 2 keyword phrase
+        <input type="text" id="demo-mh2" value="weekends">
+      </label>
+      <label>Must-have 3 keyword phrase
+        <input type="text" id="demo-mh3" value="spreadsheet">
+      </label>
+      <label>Made-up application text
+        <textarea id="demo-app" rows="5">I have three years of customer service work helping visitors. I am available weekends. I used a spreadsheet daily to track appointments.</textarea>
+      </label>
+      <button type="submit" id="demo-submit">Show evidence and draft</button>
+    </form>
+    <pre id="demo-result"></pre>
+    <p class="note">This demo uses transparent exact keyword-phrase checks and calls no AI model. The full build uses concrete-claim rules for the role in config, so repeating posting words without specifics does not count.</p>
+  </div>
+
+  <h2>How the full build works</h2>
+  <p>Two automations run in order. The first checks every new application against the three stated must-haves, writes an evidence summary, a match count, missing information, a suggested next step, and a held draft reply. The second emails the owner one shortlist digest showing every scored applicant, including suggested not-a-fits and possible duplicates, so nobody disappears into a filter the owner never sees.</p>
+  <p><strong>The human check.</strong> The suggested next step is a reading order, not a verdict. Every reply, including the polite no, waits for owner approval. An empty application gets a draft asking for details, not a rejection. A duplicate gets no second reply until a human checks it.</p>
+  <p><strong>Status:</strong> Built and tested on made-up data. Nine fictional applications scored, one already-decided application untouched, digest counts verified, and quiet re-runs sent nothing.</p>
+
+  <footer>
+    <p>Built with Make.com. Each build starts from a task a team does by hand every week, keeps a person in charge of anything that goes out the door, and is tested on made-up data first. Want your applicant pile turned into a shortlist you decide on in minutes? Reach me on <a href="https://www.linkedin.com/in/dwaynesaxtonjr/">LinkedIn</a>.</p>
+  </footer>
+</div>
+<script>
+  var presets = {
+    match: 'I have three years of customer service work helping visitors. I am available weekends. I used a spreadsheet daily to track appointments.',
+    missing: 'I have two years of customer service experience. I used a spreadsheet to track orders.',
+    contradicted: 'Customer service experience and spreadsheet use. I cannot work weekends.',
+    empty: 'I am interested in the role.'
+  };
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('demo-app').value = presets[btn.getAttribute('data-preset')];
+    });
+  });
+  document.getElementById('demo-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('demo-submit');
+    var out = document.getElementById('demo-result');
+    btn.disabled = true;
+    btn.textContent = 'Checking evidence...';
+    out.style.display = 'block';
+    out.textContent = 'Checking the three stated must-haves...';
+    try {
+      var res = await fetch('https://hook.us1.make.com/0efc5yuicja8nnc97woy6a4xhje89d1k', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role_title: document.getElementById('demo-role').value,
+          must_have_1: document.getElementById('demo-mh1').value,
+          must_have_2: document.getElementById('demo-mh2').value,
+          must_have_3: document.getElementById('demo-mh3').value,
+          application_text: document.getElementById('demo-app').value
+        })
+      });
+      out.textContent = await res.text();
+    } catch (err) {
+      out.textContent = 'The demo did not answer. Please try again in a moment.';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Show evidence and draft';
+  });
+</script>
+</body>
+</html>
