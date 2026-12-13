@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/renewal-expiry-reminders.html)**
 
-**Try it live:** [demo form](DEMO_LINK_PLACEHOLDER). Enter an agreement end date, its notice period, and whether it auto-renews, and get back the last day to act, the owner warning dates, and the exact digest line. Nothing is saved and no email is sent.
+**Try it live:** [demo form](https://juniordafuture.github.io/Automation-Builds/demos/renewal-expiry-reminders.html). Enter an agreement end date, its notice period, and whether it auto-renews, and get back the last day to act, the owner warning dates, and the exact digest line. Nothing is saved and no email is sent.
 
 ## The problem
 

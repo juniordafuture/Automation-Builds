@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/grant-deadlines.html)**
 
-**Try it live:** [demo form](DEMO_LINK_PLACEHOLDER). Enter a funder name, a deadline, and an amount range, and get back the warning schedule, the go or no-go decision date, and a sample requirements checklist with internal due dates counted back. Nothing is saved and no email is sent.
+**Try it live:** [demo form](https://juniordafuture.github.io/Automation-Builds/demos/grant-deadlines.html). Enter a funder name, a deadline, and an amount range, and get back the warning schedule, the go or no-go decision date, and a sample requirements checklist with internal due dates counted back. Nothing is saved and no email is sent.
 
 ## The problem
 

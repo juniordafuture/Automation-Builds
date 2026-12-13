@@ -2,7 +2,7 @@
 
 **[Try the live demo](https://juniordafuture.github.io/Automation-Builds/demos/document-expiry.html)**
 
-**Try it live:** [demo form](DEMO_LINK_PLACEHOLDER). Enter a document type, an expiry date, and whether it auto-renews with a last day to cancel, and get back which date the build would watch, the warning schedule, and the digest line the owner would see. Nothing is saved and no email is sent.
+**Try it live:** [demo form](https://juniordafuture.github.io/Automation-Builds/demos/document-expiry.html). Enter a document type, an expiry date, and whether it auto-renews with a last day to cancel, and get back which date the build would watch, the warning schedule, and the digest line the owner would see. Nothing is saved and no email is sent.
 
 ## The problem
 
